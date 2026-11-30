@@ -31,7 +31,7 @@
 
           <div class="conversation-intro">
             <ChatBubbleLeftRightIcon aria-hidden="true" />
-            <div>
+            <div class="conversation-intro-content">
               <strong>{{
                 currentConversationId
                   ? 'Widget session connected'
@@ -48,13 +48,13 @@
                 <p v-if="isLoading">Loading conversation…</p>
                 <p v-else-if="error">{{ error.message }}</p>
                 <p class="mt-4"><strong>Conversation details:</strong></p>
-                <pre class="text-start m-0 p-0" v-text="JSON.stringify(conversation, null, 4)"></pre>
+                <pre class="conversation-json text-start m-0 p-0" v-text="JSON.stringify(conversation, null, 4)"></pre>
               </template>
               <template v-if="user">
                 <p v-if="isLoadingUser">Loading user</p>
                 <p v-else-if="userError">{{ userError.message }}</p>
                 <p class="mt-4"><strong>ConversationUser:</strong></p>
-                <pre class="text-start m-0 p-0" v-text="JSON.stringify(user, null, 4)"></pre>
+                <pre class="conversation-json text-start m-0 p-0" v-text="JSON.stringify(user, null, 4)"></pre>
               </template>
             </div>
           </div>
@@ -189,3 +189,14 @@ onBeforeUnmount(() => {
   // unsubscribeZendeskEventListeners();
 });
 </script>
+
+<style scoped>
+.conversation-intro-content {
+  min-width: 0;
+}
+
+.conversation-json {
+  white-space: pre-wrap;
+  overflow-wrap: anywhere;
+}
+</style>
