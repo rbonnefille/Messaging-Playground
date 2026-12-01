@@ -44,25 +44,36 @@
                     : 'Open or create a conversation with the controls in the right panel.'
                 }}
               </p>
-              <template v-if="conversation">
+            </div>
+          </div>
+
+          <div v-if="conversation" class="conversation-intro conversation-object">
+            <div class="conversation-intro-content">
+              <details>
+                <summary><strong>Conversation details</strong></summary>
                 <p v-if="isLoading">Loading conversation…</p>
                 <p v-else-if="error">{{ error.message }}</p>
-                <p class="mt-4"><strong>Conversation details:</strong></p>
-                <pre class="conversation-json text-start m-0 p-0" v-text="JSON.stringify(conversation, null, 4)"></pre>
-              </template>
-              <template v-if="user">
+                <pre class="conversation-json text-start mb-0 mt-2 p-0"
+                  v-text="JSON.stringify(conversation, null, 4)"></pre>
+              </details>
+            </div>
+          </div>
+
+          <div v-if="user" class="conversation-intro conversation-object">
+            <div class="conversation-intro-content">
+              <details>
+                <summary><strong>User details</strong></summary>
                 <p v-if="isLoadingUser">Loading user</p>
                 <p v-else-if="userError">{{ userError.message }}</p>
-                <p class="mt-4"><strong>ConversationUser:</strong></p>
-                <pre class="conversation-json text-start m-0 p-0" v-text="JSON.stringify(user, null, 4)"></pre>
-              </template>
+                <pre class="conversation-json text-start mb-0 mt-2 p-0" v-text="JSON.stringify(user, null, 4)"></pre>
+              </details>
             </div>
           </div>
 
           <section class="metadata-section" aria-labelledby="metadata-title">
             <div class="metadata-section-heading">
               <h3 id="metadata-title">Metadata</h3>
-              <p>Conversation fields and tags present in the conversation object.</p>
+              <p>Conversation fields and tags applied to the conversation object.</p>
             </div>
             <VMetadataDisplay v-if="metadataSet && !metadataAlertDismissed" class="metadata-alert"
               :metadataCode="zendeskButtons.setMetadata.code" @dismiss="setMetadataAlertDismissed(true)" />
@@ -189,14 +200,3 @@ onBeforeUnmount(() => {
   // unsubscribeZendeskEventListeners();
 });
 </script>
-
-<style scoped>
-.conversation-intro-content {
-  min-width: 0;
-}
-
-.conversation-json {
-  white-space: pre-wrap;
-  overflow-wrap: anywhere;
-}
-</style>
