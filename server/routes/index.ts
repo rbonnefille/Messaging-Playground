@@ -7,6 +7,7 @@ import userRouter from './users.js';
 import zendeskRouter from './zendesk.js';
 import notificationRouter from './notifications.js';
 import returnToken from '../utils/auth.js';
+import statusRouter from './status.js';
 
 const router = express.Router();
 
@@ -18,5 +19,6 @@ router.post('/auth', returnToken);
 router.use('/zendesk', zendeskRouter);
 router.use('/notifications', notificationRouter);
 router.use('/webhooks', webhooksRouter);
+router.use('/status', statusRouter);
 
 export default router;
