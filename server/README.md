@@ -51,6 +51,12 @@
 - `ZENDESK_OAUTH_CLIENT_SECRET=`
 - `ZENDESK_OAUTH_CLIENT_SCOPE=` // Space-separated, e.g. `tickets:read users:read`
 
+The brand dropdowns in the frontend uses `GET /brands` (proxied by the frontend client as `/api/zendesk/brands`).
+The server keeps the last successful list per subdomain in `server/.cache/brands`.
+
+Set `ZENDESK_BRANDS_CACHE_DIR` to a writable persistent directory when deploying
+with an ephemeral or read-only filesystem.
+
 > _Optional_. Only if you want to send proactive SMS messages through SunCo Notifications API.
 
 - `SUNCO_TWILIO_INTEGRATION_ID=` // Create a SunCo Twilio integration to get it: https://developer.zendesk.com/api-reference/conversations/#tag/Integrations/operation/CreateIntegration

@@ -1,7 +1,7 @@
 <template>
   <label v-if="label" class="form-label">{{ label }}</label>
   <select v-model="model" class="form-select form-select-sm" v-bind="$attrs">
-    <option disabled value="">{{ optionHint }}</option>
+    <option :disabled="!allowEmpty" value="">{{ optionHint }}</option>
     <option
       v-for="(option, index) in normalizedOptions"
       :key="getOptionKey(option, index)"
@@ -27,6 +27,10 @@ const props = defineProps({
   optionHint: {
     type: String,
     default: "Please select one",
+  },
+  allowEmpty: {
+    type: Boolean,
+    default: false,
   },
   options: {
     type: Array,

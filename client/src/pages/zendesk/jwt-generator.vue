@@ -91,6 +91,22 @@
                 ]" />
             </div>
             <div class="col-md-6">
+              <VLabel id="brand_id" name="Brand (optional)" className="form-label" />
+              <VSelect
+                id="brand_id"
+                v-model="form.brand_id"
+                name="brand_id"
+                option-hint="No brand"
+                option-label="name"
+                option-value="id"
+                :options="brands"
+                :aria-describedby="brandStatus ? 'brand-status' : undefined"
+                allow-empty />
+              <p v-if="brandStatus" id="brand-status" class="form-text mb-0" role="status">
+                {{ brandStatus }}
+              </p>
+            </div>
+            <div class="col-md-6">
               <VLabel
                 id="expiry"
                 name="Expiry (seconds)"
@@ -136,11 +152,13 @@
 </template>
 
 <script setup>
+  import { useBrandOptions } from '@/utils/brands';
   import { ref, reactive } from 'vue';
   import { useToast } from 'vue-toastification';
   import { useGenerateExternalId } from '@/composables/helpers';
 
   const toast = useToast();
+  const { brands, brandStatus } = useBrandOptions();
 
   const DEFAULT_EXPIRY = 604800;
 
@@ -151,6 +169,7 @@
     name: '',
     email: '',
     email_verified: '',
+    brand_id: '',
     expiry: String(DEFAULT_EXPIRY),
   });
 
@@ -185,6 +204,7 @@
       ...(form.email_verified && {
         email_verified: form.email_verified === 'true',
       }),
+      ...(form.brand_id && { brand_id: form.brand_id }),
       iat: nowInSeconds,
       exp: nowInSeconds + expiry,
     };
@@ -233,6 +253,7 @@
       name: '',
       email: '',
       email_verified: '',
+      brand_id: '',
       expiry: String(DEFAULT_EXPIRY),
     });
     generatedJwt.value = '';

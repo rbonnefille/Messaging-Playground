@@ -52,14 +52,6 @@ export const useLoginUserZDWidget = async (userAuthJWT) => {
                         token: sessionToken,
                         external_id: sessionExternalId,
                     } = useGetSessionAuth();
-                    if (sessionExternalId === 'm-scott') {
-                        userAuthJWT = {
-                            external_id: 'm-scott',
-                            email: 'michael-scott@example.com',
-                            name: 'Michael Scott',
-                            emailVerified: true,
-                        };
-                    }
                     if (
                         sessionToken &&
                         sessionExternalId &&
@@ -69,7 +61,16 @@ export const useLoginUserZDWidget = async (userAuthJWT) => {
                         if (isWidgetOpened) window.zE('messenger', 'open');
                         return;
                     }
+                    if (sessionExternalId === 'm-scott' && !userAuthJWT?.external_id) {
+                        userAuthJWT = {
+                            external_id: 'm-scott',
+                            email: 'michael-scott@example.com',
+                            name: 'Michael Scott',
+                            emailVerified: true,
+                        };
+                    }
                     const { token } = await useGetToken(userAuthJWT);
+                    useSetSessionAuth(userAuthJWT.external_id, token);
                     callback(token); // Call the callback with the new JWT token
                     if (isWidgetOpened) window.zE('messenger', 'open');
                     return;
@@ -95,7 +96,6 @@ export const useLoginUserZDWidget = async (userAuthJWT) => {
                     return;
                 }
                 console.log('Login successful');
-                useSetSessionAuth(userAuthJWT.external_id, userAuthJWT.token);
                 resolve(true);
             }
         );

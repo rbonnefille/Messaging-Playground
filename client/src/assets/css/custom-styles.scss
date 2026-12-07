@@ -197,14 +197,14 @@ textarea {
     font-weight: 600;
 }
 
-.login-form .form-control,
+.login-form :is(.form-control, .form-select),
 .widget-setting-field .form-select {
     min-height: 2.45rem;
     border-color: #dce2dd;
     border-radius: 0.45rem;
 }
 
-.login-form .form-control:focus,
+.login-form :is(.form-control, .form-select):focus,
 .widget-setting-field .form-select:focus {
     border-color: #8ab977;
     box-shadow: 0 0 0 0.2rem rgb(65 115 75 / 15%);
@@ -727,7 +727,7 @@ html[data-bs-theme='dark'] .widget-control-tabs {
     background: var(--dashboard-surface);
 }
 
-html[data-bs-theme='dark'] .login-form .form-control,
+html[data-bs-theme='dark'] .login-form :is(.form-control, .form-select),
 html[data-bs-theme='dark'] .widget-setting-field .form-select {
     border-color: #4b5b50;
     background-color: #182019;

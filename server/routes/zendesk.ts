@@ -4,6 +4,7 @@ import { zdssoLogin, zdJwt } from '../controllers/zdSSO.js';
 import { zdSDKJwt } from '../controllers/zdSDKJwt.js';
 import { getTickets, searchUser } from '../utils/zendeskApi.js';
 import { features } from '../config/features.js';
+import { getBrandSnapshot } from '../utils/brandCache.js';
 
 const router = express.Router();
 
@@ -72,6 +73,15 @@ if (features.zendeskApis) {
         }
         console.log(`Received request for user with external ID: ${externalId}`);
         res.send(user);
+    });
+    router.get('/brands', async (_req, res) => {
+        res.setHeader('Cache-Control', 'no-store');
+        const snapshot = await getBrandSnapshot();
+        if (!snapshot) {
+            res.status(503).json({ error: 'Zendesk brands are unavailable' });
+            return;
+        }
+        res.json(snapshot);
     });
 }
 

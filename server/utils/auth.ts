@@ -29,8 +29,12 @@ const returnToken = async (req: Request, res: Response): Promise<void> => {
             res.status(400).send('Bad Request - Body needs to be provided');
             return;
         }
-        const { external_id, name, email, emailVerified } = req.body;
-        const jwt = new Jwt(external_id, name, email, emailVerified);
+        const { external_id, name, email, emailVerified, brand_id } = req.body;
+        if (brand_id !== undefined && typeof brand_id !== 'string') {
+            res.status(400).json({ error: 'brand_id must be a string' });
+            return;
+        }
+        const jwt = new Jwt(external_id, name, email, emailVerified, brand_id);
         const jwtToken = jwt.signJwt();
         const parts = jwtToken.split('.');
         console.log(
