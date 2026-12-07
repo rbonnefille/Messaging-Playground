@@ -6,7 +6,7 @@
         :class="button.className ?? className"
         :text="button.text"
         :type="button.type"
-        @click="button.click" />
+        @click="handleClick(button, $event)" />
     </template>
   </div>
 </template>
@@ -14,9 +14,16 @@
 <script setup>
   import VButton from '@/components/VButton.vue';
 
+  const emit = defineEmits(['show-code']);
+
   defineProps({
     label: { type: String, required: true },
     buttons: { type: Object, required: true },
     className: { type: String, default: '' },
   });
+
+  async function handleClick(button, event) {
+    await button.click?.(event);
+    if (button.code) emit('show-code', button.code);
+  }
 </script>

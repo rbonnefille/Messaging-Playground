@@ -12,7 +12,7 @@ export const useUserStore = defineStore('user', () => {
     const sessionStorage = ref(null);
     const widgetOpened = ref(false);
     const hasConversations = ref(false);
-    const metadataAlertDismissed = ref(false);
+    const metadataCode = ref('');
 
     const connectedAs = computed(
         () => `You are connected as: ${external_id.value}`
@@ -28,7 +28,7 @@ export const useUserStore = defineStore('user', () => {
         sessionStorage.value = null;
         widgetOpened.value = false;
         hasConversations.value = false;
-        metadataAlertDismissed.value = false;
+        metadataCode.value = '';
     }
     function changeAuthenticationStatus(isAuthenticated, userExternal_id) {
         authenticated.value = isAuthenticated;
@@ -41,8 +41,8 @@ export const useUserStore = defineStore('user', () => {
     function changeHasConversationsStatus(status) {
         hasConversations.value = status;
     }
-    function setMetadataAlertDismissed(dismissed) {
-        metadataAlertDismissed.value = dismissed;
+    function setMetadataCode(code) {
+        metadataCode.value = code;
     }
 
     function loginWidgets(widget) {
@@ -70,7 +70,7 @@ export const useUserStore = defineStore('user', () => {
         title,
         sessionStorage,
         widgetOpened,
-        metadataAlertDismissed,
+        metadataCode,
         connectedAs,
         isWidgetOpened,
         userHasConversations,
@@ -78,7 +78,7 @@ export const useUserStore = defineStore('user', () => {
         loginWidgets,
         changeWidgetOpenedStatus,
         changeHasConversationsStatus,
-        setMetadataAlertDismissed,
+        setMetadataCode,
         $reset,
     };
 });

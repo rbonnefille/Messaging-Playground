@@ -20,11 +20,8 @@ import { createConversationApi } from '@/services/suncoService.js';
 
 const userStore = useUserStore();
 
-const { changeAuthenticationStatus, loginWidgets, setMetadataAlertDismissed } =
-    userStore;
+const { changeAuthenticationStatus, loginWidgets } = userStore;
 const { userHasConversations } = storeToRefs(userStore);
-const metadataSet = ref(false);
-const conversationTags = ref(false);
 const htmlTag = document.querySelector('html');
 const sidebarLeft = ref(null);
 const sidebarRight = ref(null);
@@ -406,7 +403,6 @@ const zendeskButtons = {
         click() {
             window.zE('messenger', 'logoutUser');
             userStore.$reset();
-            metadataSet.value = false;
             changeAuthenticationStatus(false);
             window.zE('messenger', 'close');
         },
@@ -558,7 +554,6 @@ const zendeskButtons = {
         type: 'button',
         code: `window.zE('messenger:set', 'conversationFields', [{ id: 17826865089553, value: 'test'}, { id: 44803962172689, value: 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCIsImtpZCI6ImFwcF82MDY0MzU2ODA4OWRlYzAwZDJjMzZhNDMifQ.eyJzY29wZSI6InVzZXIiLCJleHRlcm5hbF9pZCI6InRlc3QiLCJuYW1lIjoidGVzdCIsImVtYWlsIjoidGVzdEB0ZXN0LmNvbSIsImlhdCI6MTc3MzY0OTA3OCwiZXhwIjoxNzc0MjUzODc4fQ.sav-L5-PrrddBaq24yArzFoep9Ca5Y5yXsOkltLV9vI'}])\n\nwindow.zE("messenger:set", "conversationTags", ["sales","computer_accessories",]);`,
         click() {
-            setMetadataAlertDismissed(false);
             window.zE('messenger:set', 'conversationFields', [
                 { id: 17826865089553, value: 'test' },
                 {
@@ -570,7 +565,16 @@ const zendeskButtons = {
                 'sales',
                 'computer_accessories',
             ]);
-            metadataSet.value = true;
+        },
+    },
+    setConversationFields: {
+        text: 'Set Conversation Fields value',
+        type: 'button',
+        code: `window.zE('messenger:set', 'conversationFields', [{ id: 46876067499281, value: 'v2c_borne'}])`,
+        click() {
+            window.zE('messenger:set', 'conversationFields', [
+                { id: 46876067499281, value: 'v2c_borne' },
+            ]);
         },
     },
     setConversationTags: {
@@ -578,12 +582,10 @@ const zendeskButtons = {
         type: 'button',
         code: `window.zE('messenger:set', 'conversationTags', ['sales','computer_accessories']);`,
         click() {
-            setMetadataAlertDismissed(false);
             window.zE('messenger:set', 'conversationTags', [
                 'sales',
                 'computer_accessories',
             ]);
-            conversationTags.value = true;
         },
     },
     callUs: {
@@ -795,6 +797,36 @@ const zendeskButtons = {
             getConfigData();
         },
     },
+    setLastminuteTheme: {
+        text: 'Set Lastminute Theme',
+        type: 'button',
+        click() {
+            zE('messenger:set', 'customization', {
+                theme: {
+                    primary: '#F2007E',
+                    onPrimary: '#FFFFFF',
+
+                    message: '#D5006D',
+                    onMessage: '#FFFFFF',
+                    businessMessage: '#F4F4F4',
+                    onBusinessMessage: '#222222',
+
+                    action: '#FFFFFF',
+                    onAction: '#f2007e',
+                    onSecondaryAction: '#D5006D',
+
+                    card: '#FFFFFF',
+                    onCard: '#222222',
+                    background: '#FFFFFF',
+                    onBackground: '#222222',
+                    input: '#F9F9F9',
+                    onInput: '#222222',
+                    elevated: '#FFFFFF',
+                    onElevated: '#222222',
+                },
+            });
+        },
+    },
 };
 
 const zendeskDocs = {
@@ -856,8 +888,6 @@ export {
     widgetContentScale,
     updateWidgetContentScale,
     updateCookieConsent,
-    metadataSet,
-    conversationTags,
     isSuncoWidgetVisible,
     toggleSuncoWidget,
     updateCitationSourceFormat,

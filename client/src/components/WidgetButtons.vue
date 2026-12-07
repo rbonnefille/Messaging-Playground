@@ -23,7 +23,7 @@
         'widget-action-grid--launcher': activeControlGroup === 'launcher',
       }">
         <VButtonGroup :label="`${activeControlGroupData.label} actions`" :buttons="activeControlGroupData.buttons"
-          className="widgetBtn" />
+          className="widgetBtn" @show-code="setMetadataCode" />
       </div>
 
       <div v-if="activeControlGroupData.id === 'tools'" class="widget-setting-field mt-3">
@@ -154,6 +154,7 @@ import VSelect from '@/components/VSelect.vue';
 import VSidebar from '@/components/VSidebar.vue';
 import VLabel from '@/components/VLabel.vue';
 import VButtonGroup from '@/components/VButtonGroup.vue';
+import { useUserStore } from '@/stores/userStore';
 import { ChevronDownIcon } from '@heroicons/vue/24/outline';
 import { reactive, computed, ref } from 'vue';
 import {
@@ -170,6 +171,8 @@ import {
   isSuncoWidgetVisible,
 } from '@/composables/useWidgetButtons';
 import { configData } from '@/composables/useZendesk';
+
+const { setMetadataCode } = useUserStore();
 
 const suncoButtonsFiltered = computed(() => {
   if (!isSuncoWidgetVisible.value) {
@@ -207,7 +210,7 @@ const controlGroups = computed(() => [
       hideMessaging: zendeskButtons.hideMessaging,
       loginMessaging: zendeskButtons.loginMessaging,
       logoutMessaging: zendeskButtons.logoutMessaging,
-
+      setLastminuteTheme: zendeskButtons.setLastminuteTheme,
       openSidebar: zendeskButtons.openSidebar,
     },
   },
@@ -221,6 +224,7 @@ const controlGroups = computed(() => [
         zendeskButtons.createConversationProgrammatic,
       createConversationFromApi: zendeskButtons.createConversationFromApi,
       setMetadata: zendeskButtons.setMetadata,
+      setConversationFields: zendeskButtons.setConversationFields,
       setConversationTags: zendeskButtons.setConversationTags,
       callUs: zendeskButtons.callUs,
       navToConversationList: zendeskButtons.navToConversationList,

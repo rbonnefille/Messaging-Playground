@@ -75,12 +75,9 @@
               <h3 id="metadata-title">Metadata</h3>
               <p>Conversation fields and tags applied to the conversation object.</p>
             </div>
-            <VMetadataDisplay v-if="metadataSet && !metadataAlertDismissed" class="metadata-alert"
-              :metadataCode="zendeskButtons.setMetadata.code" @dismiss="setMetadataAlertDismissed(true)" />
-            <VMetadataDisplay v-else-if="conversationTags && !metadataAlertDismissed" class="metadata-alert"
-              :metadataCode="zendeskButtons.setConversationTags.code" @dismiss="setMetadataAlertDismissed(true)" />
-            <p v-show="(!metadataSet && !conversationTags) || metadataAlertDismissed
-              " class="empty-state metadata-empty-state">
+            <VMetadataDisplay v-if="metadataCode" :key="metadataCode" class="metadata-alert"
+              :metadataCode="metadataCode" @dismiss="setMetadataCode('')" />
+            <p v-else class="empty-state metadata-empty-state">
               Metadata set from the Conversation controls will appear here.
             </p>
           </section>
@@ -110,18 +107,12 @@ import {
   setupZendeskEventListeners,
   currentConversationId,
 } from '@/composables/useZendesk';
-import {
-  conversationTags,
-  metadataSet,
-  zendeskButtons,
-  updateWidgetContentScale,
-} from '@/composables/useWidgetButtons';
+import { updateWidgetContentScale } from '@/composables/useWidgetButtons';
 
 const userStore = useUserStore();
 
-const { loginWidgets, setMetadataAlertDismissed } = userStore;
-const { authenticated, connectedAs, metadataAlertDismissed } =
-  storeToRefs(userStore);
+const { loginWidgets, setMetadataCode } = userStore;
+const { authenticated, connectedAs, metadataCode } = storeToRefs(userStore);
 const defaultFormTitle = 'Log back in to sync your past conversations';
 const formTitle = computed(() => {
   return authenticated.value ? connectedAs.value : defaultFormTitle;
